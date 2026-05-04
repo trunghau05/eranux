@@ -1,0 +1,3258 @@
+openapi: 3.0.3
+info:
+  title: EraNux API
+  version: 1.0.0
+  description: Backend API
+paths:
+  /api/bookings/:
+    get:
+      operationId: bookings_list
+      description: Booking API
+      tags:
+      - bookings
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/BookingDetail'
+          description: ''
+    post:
+      operationId: bookings_create
+      description: Booking API
+      tags:
+      - bookings
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Booking'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Booking'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Booking'
+        required: true
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      - {}
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Booking'
+          description: ''
+  /api/bookings/{id}/:
+    get:
+      operationId: bookings_retrieve
+      description: Booking API
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this booking.
+        required: true
+      tags:
+      - bookings
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BookingDetail'
+          description: ''
+    put:
+      operationId: bookings_update
+      description: Booking API
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this booking.
+        required: true
+      tags:
+      - bookings
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Booking'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Booking'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Booking'
+        required: true
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Booking'
+          description: ''
+    patch:
+      operationId: bookings_partial_update
+      description: Booking API
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this booking.
+        required: true
+      tags:
+      - bookings
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedBooking'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedBooking'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedBooking'
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Booking'
+          description: ''
+    delete:
+      operationId: bookings_destroy
+      description: Booking API
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this booking.
+        required: true
+      tags:
+      - bookings
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      - {}
+      responses:
+        '204':
+          description: No response body
+  /api/bookings/{id}/confirm/:
+    post:
+      operationId: bookings_confirm_create
+      description: Confirm a pending booking and mark its time slot as booked.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this booking.
+        required: true
+      tags:
+      - bookings
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BookingDetail'
+          description: ''
+  /api/bookings/tutor/{tutor_id}/students/:
+    get:
+      operationId: bookings_tutor_students_list
+      description: Get students who booked a tutor with their booked time slots.
+      parameters:
+      - in: path
+        name: tutor_id
+        schema:
+          type: integer
+        description: Tutor ID used to retrieve students who booked this tutor.
+        required: true
+      tags:
+      - bookings
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/TutorBookedStudent'
+          description: ''
+  /api/classes/:
+    get:
+      operationId: classes_list
+      description: |-
+        Class API:
+        - GET /classes/
+        - GET /classes/{id}/
+        - GET /classes/?student_id=
+        - GET /classes/?teacher_id=
+        - GET /classes/by-student/{student_id}/
+        - GET /classes/by-teacher/{teacher_id}/
+      parameters:
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      - name: page_size
+        required: false
+        in: query
+        description: Number of results to return per page.
+        schema:
+          type: integer
+      tags:
+      - classes
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedClassDetailList'
+          description: ''
+    post:
+      operationId: classes_create
+      description: |-
+        Class API:
+        - GET /classes/
+        - GET /classes/{id}/
+        - GET /classes/?student_id=
+        - GET /classes/?teacher_id=
+        - GET /classes/by-student/{student_id}/
+        - GET /classes/by-teacher/{teacher_id}/
+      tags:
+      - classes
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Class'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Class'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Class'
+        required: true
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      - {}
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Class'
+          description: ''
+  /api/classes/{id}/:
+    get:
+      operationId: classes_retrieve
+      description: |-
+        Class API:
+        - GET /classes/
+        - GET /classes/{id}/
+        - GET /classes/?student_id=
+        - GET /classes/?teacher_id=
+        - GET /classes/by-student/{student_id}/
+        - GET /classes/by-teacher/{teacher_id}/
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this class.
+        required: true
+      tags:
+      - classes
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ClassDetail'
+          description: ''
+    put:
+      operationId: classes_update
+      description: |-
+        Class API:
+        - GET /classes/
+        - GET /classes/{id}/
+        - GET /classes/?student_id=
+        - GET /classes/?teacher_id=
+        - GET /classes/by-student/{student_id}/
+        - GET /classes/by-teacher/{teacher_id}/
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this class.
+        required: true
+      tags:
+      - classes
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Class'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Class'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Class'
+        required: true
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Class'
+          description: ''
+    patch:
+      operationId: classes_partial_update
+      description: |-
+        Class API:
+        - GET /classes/
+        - GET /classes/{id}/
+        - GET /classes/?student_id=
+        - GET /classes/?teacher_id=
+        - GET /classes/by-student/{student_id}/
+        - GET /classes/by-teacher/{teacher_id}/
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this class.
+        required: true
+      tags:
+      - classes
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedClass'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedClass'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedClass'
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Class'
+          description: ''
+    delete:
+      operationId: classes_destroy
+      description: |-
+        Class API:
+        - GET /classes/
+        - GET /classes/{id}/
+        - GET /classes/?student_id=
+        - GET /classes/?teacher_id=
+        - GET /classes/by-student/{student_id}/
+        - GET /classes/by-teacher/{teacher_id}/
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this class.
+        required: true
+      tags:
+      - classes
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      - {}
+      responses:
+        '204':
+          description: No response body
+  /api/classes/{id}/register-student/:
+    post:
+      operationId: classes_register_student_create
+      description: Register a student into a class, update class status, and generate
+        sessions from schedules.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this class.
+        required: true
+      tags:
+      - classes
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ClassRegistration'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/ClassRegistration'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/ClassRegistration'
+        required: true
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ClassRegistrationResponse'
+          description: ''
+  /api/classes/by-student/{student_id}/:
+    get:
+      operationId: classes_by_student_list
+      description: |-
+        Class API:
+        - GET /classes/
+        - GET /classes/{id}/
+        - GET /classes/?student_id=
+        - GET /classes/?teacher_id=
+        - GET /classes/by-student/{student_id}/
+        - GET /classes/by-teacher/{teacher_id}/
+      parameters:
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      - name: page_size
+        required: false
+        in: query
+        description: Number of results to return per page.
+        schema:
+          type: integer
+      - in: path
+        name: student_id
+        schema:
+          type: integer
+        description: ID của student (từ bảng in_class)
+        required: true
+      tags:
+      - classes
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedClassDetailList'
+          description: ''
+  /api/classes/by-teacher/{teacher_id}/:
+    get:
+      operationId: classes_by_teacher_list
+      description: |-
+        Class API:
+        - GET /classes/
+        - GET /classes/{id}/
+        - GET /classes/?student_id=
+        - GET /classes/?teacher_id=
+        - GET /classes/by-student/{student_id}/
+        - GET /classes/by-teacher/{teacher_id}/
+      parameters:
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      - name: page_size
+        required: false
+        in: query
+        description: Number of results to return per page.
+        schema:
+          type: integer
+      - in: path
+        name: teacher_id
+        schema:
+          type: integer
+        description: ID của teacher
+        required: true
+      tags:
+      - classes
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedClassDetailList'
+          description: ''
+  /api/login/:
+    post:
+      operationId: login_create
+      description: |-
+        Login endpoint with detailed error messages
+        Returns:
+            - 200: Login successful
+            - 400: Invalid login information
+            - 401: Incorrect password or email not found
+      tags:
+      - login
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Login'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Login'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Login'
+        required: true
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Login'
+          description: ''
+  /api/media/upload-recording/:
+    post:
+      operationId: media_upload_recording_create
+      tags:
+      - media
+      requestBody:
+        content:
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/UploadRecordingRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/UploadRecordingRequest'
+        required: true
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UploadRecordingResponse'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UploadRecordingResponse'
+          description: ''
+        '500':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UploadRecordingResponse'
+          description: ''
+  /api/notifications/:
+    get:
+      operationId: notifications_list
+      description: List notifications for a user identified by role + user_id.
+      parameters:
+      - in: query
+        name: role
+        schema:
+          type: string
+        description: 'Role of the user: student | teacher | tutor'
+      - in: query
+        name: user_id
+        schema:
+          type: integer
+        description: ID of the user
+      tags:
+      - notifications
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Notification'
+          description: ''
+  /api/notifications/{id}/:
+    patch:
+      operationId: notifications_partial_update
+      description: Mark a single notification as read.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - notifications
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedNotification'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedNotification'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedNotification'
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Notification'
+          description: ''
+  /api/notifications/mark-all-read/:
+    post:
+      operationId: notifications_mark_all_read_create
+      description: Mark all notifications as read for the given role + user_id.
+      parameters:
+      - in: query
+        name: role
+        schema:
+          type: string
+      - in: query
+        name: user_id
+        schema:
+          type: integer
+      tags:
+      - notifications
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Notification'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Notification'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Notification'
+        required: true
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  updated:
+                    type: integer
+          description: ''
+  /api/rooms/:
+    get:
+      operationId: rooms_list
+      description: Room API
+      tags:
+      - rooms
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/RoomDetail'
+          description: ''
+    post:
+      operationId: rooms_create
+      description: Room API
+      tags:
+      - rooms
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Room'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Room'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Room'
+        required: true
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      - {}
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Room'
+          description: ''
+  /api/rooms/{id}/:
+    get:
+      operationId: rooms_retrieve
+      description: Room API
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this room.
+        required: true
+      tags:
+      - rooms
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RoomDetail'
+          description: ''
+    put:
+      operationId: rooms_update
+      description: Room API
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this room.
+        required: true
+      tags:
+      - rooms
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Room'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Room'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Room'
+        required: true
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Room'
+          description: ''
+    patch:
+      operationId: rooms_partial_update
+      description: Room API
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this room.
+        required: true
+      tags:
+      - rooms
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedRoom'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedRoom'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedRoom'
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Room'
+          description: ''
+    delete:
+      operationId: rooms_destroy
+      description: Room API
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this room.
+        required: true
+      tags:
+      - rooms
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      - {}
+      responses:
+        '204':
+          description: No response body
+  /api/rooms/by-session/{session_id}/:
+    get:
+      operationId: rooms_by_session_retrieve
+      description: Get room by session id
+      parameters:
+      - in: path
+        name: session_id
+        schema:
+          type: integer
+        description: ID của session
+        required: true
+      tags:
+      - rooms
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RoomDetail'
+          description: ''
+  /api/schedules/:
+    get:
+      operationId: schedules_list
+      description: Schedule API
+      tags:
+      - schedules
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/ScheduleDetail'
+          description: ''
+    post:
+      operationId: schedules_create
+      description: Schedule API
+      tags:
+      - schedules
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Schedule'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Schedule'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Schedule'
+        required: true
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      - {}
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Schedule'
+          description: ''
+  /api/schedules/{id}/:
+    get:
+      operationId: schedules_retrieve
+      description: Schedule API
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this schedule.
+        required: true
+      tags:
+      - schedules
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ScheduleDetail'
+          description: ''
+    put:
+      operationId: schedules_update
+      description: Schedule API
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this schedule.
+        required: true
+      tags:
+      - schedules
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Schedule'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Schedule'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Schedule'
+        required: true
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Schedule'
+          description: ''
+    patch:
+      operationId: schedules_partial_update
+      description: Schedule API
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this schedule.
+        required: true
+      tags:
+      - schedules
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedSchedule'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedSchedule'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedSchedule'
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Schedule'
+          description: ''
+    delete:
+      operationId: schedules_destroy
+      description: Schedule API
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this schedule.
+        required: true
+      tags:
+      - schedules
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      - {}
+      responses:
+        '204':
+          description: No response body
+  /api/sessions/:
+    get:
+      operationId: sessions_list
+      description: |-
+        Session API ViewSet
+
+        Provides:
+        - CRUD operations for Session
+        - Custom endpoints to get sessions by student or teacher
+      tags:
+      - sessions
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/SessionDetail'
+          description: ''
+    post:
+      operationId: sessions_create
+      description: |-
+        Session API ViewSet
+
+        Provides:
+        - CRUD operations for Session
+        - Custom endpoints to get sessions by student or teacher
+      tags:
+      - sessions
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Session'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Session'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Session'
+        required: true
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      - {}
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Session'
+          description: ''
+  /api/sessions/{id}/:
+    get:
+      operationId: sessions_retrieve
+      description: |-
+        Session API ViewSet
+
+        Provides:
+        - CRUD operations for Session
+        - Custom endpoints to get sessions by student or teacher
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this session.
+        required: true
+      tags:
+      - sessions
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SessionDetail'
+          description: ''
+    put:
+      operationId: sessions_update
+      description: |-
+        Session API ViewSet
+
+        Provides:
+        - CRUD operations for Session
+        - Custom endpoints to get sessions by student or teacher
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this session.
+        required: true
+      tags:
+      - sessions
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Session'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Session'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Session'
+        required: true
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Session'
+          description: ''
+    patch:
+      operationId: sessions_partial_update
+      description: |-
+        Session API ViewSet
+
+        Provides:
+        - CRUD operations for Session
+        - Custom endpoints to get sessions by student or teacher
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this session.
+        required: true
+      tags:
+      - sessions
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedSession'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedSession'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedSession'
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Session'
+          description: ''
+    delete:
+      operationId: sessions_destroy
+      description: |-
+        Session API ViewSet
+
+        Provides:
+        - CRUD operations for Session
+        - Custom endpoints to get sessions by student or teacher
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this session.
+        required: true
+      tags:
+      - sessions
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      - {}
+      responses:
+        '204':
+          description: No response body
+  /api/sessions/by-student/{student_id}/:
+    get:
+      operationId: sessions_by_student_list
+      description: Get all sessions for a student, including tutor sessions and class
+        sessions from enrolled classes.
+      parameters:
+      - in: path
+        name: student_id
+        schema:
+          type: integer
+        description: Student ID. Returns tutor sessions by student_id and teacher
+          class sessions via in_class.
+        required: true
+      tags:
+      - sessions
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/SessionDetail'
+          description: ''
+  /api/sessions/by-teacher/{teacher_id}/:
+    get:
+      operationId: sessions_by_teacher_list
+      description: Get all class sessions for a teacher. Sessions must belong to classes
+        owned by this teacher.
+      parameters:
+      - in: path
+        name: teacher_id
+        schema:
+          type: integer
+        description: Teacher ID. Returns only class-based sessions owned by this teacher.
+        required: true
+      tags:
+      - sessions
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/SessionDetail'
+          description: ''
+  /api/sessions/by-tutor/{tutor_id}/:
+    get:
+      operationId: sessions_by_tutor_list
+      description: Get all tutor sessions. Sessions must be linked to time slots owned
+        by this tutor.
+      parameters:
+      - in: path
+        name: tutor_id
+        schema:
+          type: integer
+        description: Tutor ID. Returns only time-slot-based sessions owned by this
+          tutor.
+        required: true
+      tags:
+      - sessions
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/SessionDetail'
+          description: ''
+  /api/students/:
+    get:
+      operationId: students_list
+      description: |-
+        Student API:
+        - GET    /api/students/
+        - POST   /api/students/
+        - GET    /api/students/{id}/
+        - PUT    /api/students/{id}/
+        - PATCH  /api/students/{id}/
+        - DELETE /api/students/{id}/
+      tags:
+      - students
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Student'
+          description: ''
+    post:
+      operationId: students_create
+      description: |-
+        Student API:
+        - GET    /api/students/
+        - POST   /api/students/
+        - GET    /api/students/{id}/
+        - PUT    /api/students/{id}/
+        - PATCH  /api/students/{id}/
+        - DELETE /api/students/{id}/
+      tags:
+      - students
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Student'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Student'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Student'
+        required: true
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      - {}
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Student'
+          description: ''
+  /api/students/{id}/:
+    get:
+      operationId: students_retrieve
+      description: |-
+        Student API:
+        - GET    /api/students/
+        - POST   /api/students/
+        - GET    /api/students/{id}/
+        - PUT    /api/students/{id}/
+        - PATCH  /api/students/{id}/
+        - DELETE /api/students/{id}/
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this student.
+        required: true
+      tags:
+      - students
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Student'
+          description: ''
+    put:
+      operationId: students_update
+      description: |-
+        Student API:
+        - GET    /api/students/
+        - POST   /api/students/
+        - GET    /api/students/{id}/
+        - PUT    /api/students/{id}/
+        - PATCH  /api/students/{id}/
+        - DELETE /api/students/{id}/
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this student.
+        required: true
+      tags:
+      - students
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Student'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Student'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Student'
+        required: true
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Student'
+          description: ''
+    patch:
+      operationId: students_partial_update
+      description: |-
+        Student API:
+        - GET    /api/students/
+        - POST   /api/students/
+        - GET    /api/students/{id}/
+        - PUT    /api/students/{id}/
+        - PATCH  /api/students/{id}/
+        - DELETE /api/students/{id}/
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this student.
+        required: true
+      tags:
+      - students
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedStudent'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedStudent'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedStudent'
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Student'
+          description: ''
+    delete:
+      operationId: students_destroy
+      description: |-
+        Student API:
+        - GET    /api/students/
+        - POST   /api/students/
+        - GET    /api/students/{id}/
+        - PUT    /api/students/{id}/
+        - PATCH  /api/students/{id}/
+        - DELETE /api/students/{id}/
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this student.
+        required: true
+      tags:
+      - students
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      - {}
+      responses:
+        '204':
+          description: No response body
+  /api/subjects/:
+    get:
+      operationId: subjects_list
+      description: |-
+        Subject API:
+        - GET    /api/subjects/
+        - POST   /api/subjects/
+        - GET    /api/subjects/{id}/
+        - PUT    /api/subjects/{id}/
+        - PATCH  /api/subjects/{id}/
+        - DELETE /api/subjects/{id}/
+      tags:
+      - subjects
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Subject'
+          description: ''
+    post:
+      operationId: subjects_create
+      description: |-
+        Subject API:
+        - GET    /api/subjects/
+        - POST   /api/subjects/
+        - GET    /api/subjects/{id}/
+        - PUT    /api/subjects/{id}/
+        - PATCH  /api/subjects/{id}/
+        - DELETE /api/subjects/{id}/
+      tags:
+      - subjects
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Subject'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Subject'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Subject'
+        required: true
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      - {}
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Subject'
+          description: ''
+  /api/subjects/{id}/:
+    get:
+      operationId: subjects_retrieve
+      description: |-
+        Subject API:
+        - GET    /api/subjects/
+        - POST   /api/subjects/
+        - GET    /api/subjects/{id}/
+        - PUT    /api/subjects/{id}/
+        - PATCH  /api/subjects/{id}/
+        - DELETE /api/subjects/{id}/
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this subject.
+        required: true
+      tags:
+      - subjects
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Subject'
+          description: ''
+    put:
+      operationId: subjects_update
+      description: |-
+        Subject API:
+        - GET    /api/subjects/
+        - POST   /api/subjects/
+        - GET    /api/subjects/{id}/
+        - PUT    /api/subjects/{id}/
+        - PATCH  /api/subjects/{id}/
+        - DELETE /api/subjects/{id}/
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this subject.
+        required: true
+      tags:
+      - subjects
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Subject'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Subject'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Subject'
+        required: true
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Subject'
+          description: ''
+    patch:
+      operationId: subjects_partial_update
+      description: |-
+        Subject API:
+        - GET    /api/subjects/
+        - POST   /api/subjects/
+        - GET    /api/subjects/{id}/
+        - PUT    /api/subjects/{id}/
+        - PATCH  /api/subjects/{id}/
+        - DELETE /api/subjects/{id}/
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this subject.
+        required: true
+      tags:
+      - subjects
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedSubject'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedSubject'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedSubject'
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Subject'
+          description: ''
+    delete:
+      operationId: subjects_destroy
+      description: |-
+        Subject API:
+        - GET    /api/subjects/
+        - POST   /api/subjects/
+        - GET    /api/subjects/{id}/
+        - PUT    /api/subjects/{id}/
+        - PATCH  /api/subjects/{id}/
+        - DELETE /api/subjects/{id}/
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this subject.
+        required: true
+      tags:
+      - subjects
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      - {}
+      responses:
+        '204':
+          description: No response body
+  /api/teachers/:
+    get:
+      operationId: teachers_list
+      description: |-
+        Teacher API:
+        - GET    /api/teachers/
+        - POST   /api/teachers/
+        - GET    /api/teachers/{id}/
+        - PUT    /api/teachers/{id}/
+        - PATCH  /api/teachers/{id}/
+        - DELETE /api/teachers/{id}/
+        - GET    /api/teachers/tutors/  (List all tutors)
+      tags:
+      - teachers
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Teacher'
+          description: ''
+    post:
+      operationId: teachers_create
+      description: |-
+        Teacher API:
+        - GET    /api/teachers/
+        - POST   /api/teachers/
+        - GET    /api/teachers/{id}/
+        - PUT    /api/teachers/{id}/
+        - PATCH  /api/teachers/{id}/
+        - DELETE /api/teachers/{id}/
+        - GET    /api/teachers/tutors/  (List all tutors)
+      tags:
+      - teachers
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Teacher'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Teacher'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Teacher'
+        required: true
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      - {}
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Teacher'
+          description: ''
+  /api/teachers/{id}/:
+    get:
+      operationId: teachers_retrieve
+      description: |-
+        Teacher API:
+        - GET    /api/teachers/
+        - POST   /api/teachers/
+        - GET    /api/teachers/{id}/
+        - PUT    /api/teachers/{id}/
+        - PATCH  /api/teachers/{id}/
+        - DELETE /api/teachers/{id}/
+        - GET    /api/teachers/tutors/  (List all tutors)
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this teacher.
+        required: true
+      tags:
+      - teachers
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Teacher'
+          description: ''
+    put:
+      operationId: teachers_update
+      description: |-
+        Teacher API:
+        - GET    /api/teachers/
+        - POST   /api/teachers/
+        - GET    /api/teachers/{id}/
+        - PUT    /api/teachers/{id}/
+        - PATCH  /api/teachers/{id}/
+        - DELETE /api/teachers/{id}/
+        - GET    /api/teachers/tutors/  (List all tutors)
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this teacher.
+        required: true
+      tags:
+      - teachers
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Teacher'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Teacher'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Teacher'
+        required: true
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Teacher'
+          description: ''
+    patch:
+      operationId: teachers_partial_update
+      description: |-
+        Teacher API:
+        - GET    /api/teachers/
+        - POST   /api/teachers/
+        - GET    /api/teachers/{id}/
+        - PUT    /api/teachers/{id}/
+        - PATCH  /api/teachers/{id}/
+        - DELETE /api/teachers/{id}/
+        - GET    /api/teachers/tutors/  (List all tutors)
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this teacher.
+        required: true
+      tags:
+      - teachers
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedTeacher'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedTeacher'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedTeacher'
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Teacher'
+          description: ''
+    delete:
+      operationId: teachers_destroy
+      description: |-
+        Teacher API:
+        - GET    /api/teachers/
+        - POST   /api/teachers/
+        - GET    /api/teachers/{id}/
+        - PUT    /api/teachers/{id}/
+        - PATCH  /api/teachers/{id}/
+        - DELETE /api/teachers/{id}/
+        - GET    /api/teachers/tutors/  (List all tutors)
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this teacher.
+        required: true
+      tags:
+      - teachers
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      - {}
+      responses:
+        '204':
+          description: No response body
+  /api/teachers/tutors/:
+    get:
+      operationId: teachers_tutors_list
+      description: Get list of all tutors
+      tags:
+      - teachers
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Teacher'
+          description: ''
+  /api/time-slots/:
+    get:
+      operationId: time_slots_list
+      description: Time slot API with filters by teacher and availability.
+      tags:
+      - time-slots
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/TimeSlotDetail'
+          description: ''
+    post:
+      operationId: time_slots_create
+      description: Time slot API with filters by teacher and availability.
+      tags:
+      - time-slots
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TimeSlot'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/TimeSlot'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/TimeSlot'
+        required: true
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      - {}
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TimeSlot'
+          description: ''
+  /api/time-slots/{id}/:
+    get:
+      operationId: time_slots_retrieve
+      description: Time slot API with filters by teacher and availability.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this time slot.
+        required: true
+      tags:
+      - time-slots
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TimeSlotDetail'
+          description: ''
+    put:
+      operationId: time_slots_update
+      description: Time slot API with filters by teacher and availability.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this time slot.
+        required: true
+      tags:
+      - time-slots
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TimeSlot'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/TimeSlot'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/TimeSlot'
+        required: true
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TimeSlot'
+          description: ''
+    patch:
+      operationId: time_slots_partial_update
+      description: Time slot API with filters by teacher and availability.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this time slot.
+        required: true
+      tags:
+      - time-slots
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedTimeSlot'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedTimeSlot'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedTimeSlot'
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TimeSlot'
+          description: ''
+    delete:
+      operationId: time_slots_destroy
+      description: Time slot API with filters by teacher and availability.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this time slot.
+        required: true
+      tags:
+      - time-slots
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      - {}
+      responses:
+        '204':
+          description: No response body
+  /api/time-slots/{id}/mark-booked/:
+    post:
+      operationId: time_slots_mark_booked_create
+      description: Mark a time slot as booked when a confirmed booking exists for
+        it.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this time slot.
+        required: true
+      tags:
+      - time-slots
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TimeSlot'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/TimeSlot'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/TimeSlot'
+        required: true
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TimeSlotDetail'
+          description: ''
+  /api/time-slots/teacher/{teacher_id}/:
+    get:
+      operationId: time_slots_teacher_list
+      description: Get all time slots of a teacher.
+      parameters:
+      - in: path
+        name: teacher_id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - time-slots
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/TimeSlotDetail'
+          description: ''
+  /api/time-slots/teacher/{teacher_id}/available/:
+    get:
+      operationId: time_slots_teacher_available_list
+      description: Get available time slots of a teacher.
+      parameters:
+      - in: path
+        name: teacher_id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - time-slots
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/TimeSlotDetail'
+          description: ''
+components:
+  schemas:
+    BookedTimeSlot:
+      type: object
+      properties:
+        booking_id:
+          type: integer
+        id:
+          type: integer
+        start_at:
+          type: string
+          format: date-time
+        end_at:
+          type: string
+          format: date-time
+        status:
+          type: string
+        booking_status:
+          type: string
+      required:
+      - booking_id
+      - booking_status
+      - end_at
+      - id
+      - start_at
+      - status
+    Booking:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        status:
+          $ref: '#/components/schemas/BookingStatusEnum'
+        teacher:
+          type: integer
+        time_slot:
+          type: integer
+        student:
+          type: integer
+      required:
+      - created_at
+      - id
+      - student
+      - teacher
+      - time_slot
+    BookingDetail:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        student:
+          allOf:
+          - $ref: '#/components/schemas/Student'
+          readOnly: true
+        time_slot:
+          allOf:
+          - $ref: '#/components/schemas/TimeSlot'
+          readOnly: true
+        teacher:
+          allOf:
+          - $ref: '#/components/schemas/Teacher'
+          readOnly: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        status:
+          $ref: '#/components/schemas/BookingStatusEnum'
+      required:
+      - created_at
+      - id
+      - student
+      - teacher
+      - time_slot
+    BookingStatusEnum:
+      enum:
+      - pending
+      - confirmed
+      - cancelled
+      type: string
+      description: |-
+        * `pending` - Pending
+        * `confirmed` - Confirmed
+        * `cancelled` - Cancelled
+    Class:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        level:
+          type: string
+          maxLength: 50
+        max_students:
+          type: integer
+          maximum: 4294967295
+          minimum: 0
+          format: int64
+        description:
+          type: string
+        status:
+          $ref: '#/components/schemas/ClassStatusEnum'
+        subject:
+          type: integer
+        teacher:
+          type: integer
+      required:
+      - created_at
+      - id
+      - subject
+      - teacher
+    ClassDetail:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        subject:
+          allOf:
+          - $ref: '#/components/schemas/Subject'
+          readOnly: true
+        teacher:
+          allOf:
+          - $ref: '#/components/schemas/Teacher'
+          readOnly: true
+        enrolled_students:
+          type: integer
+          readOnly: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        level:
+          type: string
+          maxLength: 50
+        max_students:
+          type: integer
+          maximum: 4294967295
+          minimum: 0
+          format: int64
+        description:
+          type: string
+        status:
+          $ref: '#/components/schemas/ClassStatusEnum'
+      required:
+      - created_at
+      - enrolled_students
+      - id
+      - subject
+      - teacher
+    ClassRegistration:
+      type: object
+      properties:
+        student_id:
+          type: integer
+      required:
+      - student_id
+    ClassRegistrationResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+        message:
+          type: string
+        class_status:
+          type: string
+        enrolled_students:
+          type: integer
+        created_session_ids:
+          type: array
+          items:
+            type: integer
+        reused_session_ids:
+          type: array
+          items:
+            type: integer
+      required:
+      - class_status
+      - enrolled_students
+      - message
+      - success
+    ClassStatusEnum:
+      enum:
+      - open
+      - closed
+      - complete
+      - full
+      type: string
+      description: |-
+        * `open` - Open
+        * `closed` - Closed
+        * `complete` - Complete
+        * `full` - Full
+    DayOfWeekEnum:
+      enum:
+      - 0
+      - 1
+      - 2
+      - 3
+      - 4
+      - 5
+      - 6
+      type: integer
+      description: |-
+        * `0` - Monday
+        * `1` - Tuesday
+        * `2` - Wednesday
+        * `3` - Thursday
+        * `4` - Friday
+        * `5` - Saturday
+        * `6` - Sunday
+    Login:
+      type: object
+      properties:
+        email:
+          type: string
+          format: email
+        password:
+          type: string
+          writeOnly: true
+      required:
+      - email
+      - password
+    Notification:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        role:
+          $ref: '#/components/schemas/NotificationRoleEnum'
+        student_id:
+          type: integer
+          nullable: true
+          readOnly: true
+        teacher_id:
+          type: integer
+          nullable: true
+          readOnly: true
+        title:
+          type: string
+          maxLength: 200
+        message:
+          type: string
+        is_read:
+          type: boolean
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - created_at
+      - id
+      - message
+      - role
+      - student_id
+      - teacher_id
+      - title
+    NotificationRoleEnum:
+      enum:
+      - student
+      - teacher
+      - tutor
+      type: string
+      description: |-
+        * `student` - Student
+        * `teacher` - Teacher
+        * `tutor` - Tutor
+    PaginatedClassDetailList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/ClassDetail'
+    PatchedBooking:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        status:
+          $ref: '#/components/schemas/BookingStatusEnum'
+        teacher:
+          type: integer
+        time_slot:
+          type: integer
+        student:
+          type: integer
+    PatchedClass:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        level:
+          type: string
+          maxLength: 50
+        max_students:
+          type: integer
+          maximum: 4294967295
+          minimum: 0
+          format: int64
+        description:
+          type: string
+        status:
+          $ref: '#/components/schemas/ClassStatusEnum'
+        subject:
+          type: integer
+        teacher:
+          type: integer
+    PatchedNotification:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        role:
+          $ref: '#/components/schemas/NotificationRoleEnum'
+        student_id:
+          type: integer
+          nullable: true
+          readOnly: true
+        teacher_id:
+          type: integer
+          nullable: true
+          readOnly: true
+        title:
+          type: string
+          maxLength: 200
+        message:
+          type: string
+        is_read:
+          type: boolean
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+    PatchedRoom:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        room_code:
+          type: string
+          maxLength: 100
+        session:
+          type: integer
+    PatchedSchedule:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        day_of_week:
+          allOf:
+          - $ref: '#/components/schemas/DayOfWeekEnum'
+          minimum: 0
+          maximum: 65535
+        start_date:
+          type: string
+          format: date
+        repeat:
+          type: integer
+          maximum: 4294967295
+          minimum: 0
+          format: int64
+        start_time:
+          type: string
+          format: time
+        end_time:
+          type: string
+          format: time
+        status:
+          $ref: '#/components/schemas/ScheduleStatusEnum'
+        class_obj:
+          type: integer
+    PatchedSession:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        start_at:
+          type: string
+          format: date-time
+        end_at:
+          type: string
+          format: date-time
+        status:
+          $ref: '#/components/schemas/SessionStatusEnum'
+        recording_url:
+          type: string
+          nullable: true
+        recording_public_id:
+          type: string
+          nullable: true
+          maxLength: 255
+        recording_audio_url:
+          type: string
+          nullable: true
+        recording_uploaded_at:
+          type: string
+          format: date-time
+          nullable: true
+        class_obj:
+          type: integer
+          nullable: true
+        time_slot:
+          type: integer
+          nullable: true
+        student:
+          type: integer
+          nullable: true
+        teacher:
+          type: integer
+    PatchedStudent:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        password:
+          type: string
+          writeOnly: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        name:
+          type: string
+          maxLength: 100
+        phone:
+          type: string
+          maxLength: 20
+        email:
+          type: string
+          format: email
+          maxLength: 254
+        img:
+          type: string
+          nullable: true
+          maxLength: 255
+    PatchedSubject:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        name:
+          type: string
+          maxLength: 100
+        description:
+          type: string
+    PatchedTeacher:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        password:
+          type: string
+          writeOnly: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        name:
+          type: string
+          maxLength: 100
+        bio:
+          type: string
+          nullable: true
+        role:
+          $ref: '#/components/schemas/TeacherRoleEnum'
+        phone:
+          type: string
+          maxLength: 20
+        email:
+          type: string
+          format: email
+          maxLength: 254
+        img:
+          type: string
+          nullable: true
+          maxLength: 255
+        rating:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,1}(?:\.\d{0,2})?$
+          nullable: true
+    PatchedTimeSlot:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        start_at:
+          type: string
+          format: date-time
+        end_at:
+          type: string
+          format: date-time
+        status:
+          $ref: '#/components/schemas/TimeSlotStatusEnum'
+        teacher:
+          type: integer
+    Room:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        room_code:
+          type: string
+          maxLength: 100
+        session:
+          type: integer
+      required:
+      - created_at
+      - id
+      - room_code
+      - session
+    RoomDetail:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        session:
+          allOf:
+          - $ref: '#/components/schemas/SessionDetail'
+          readOnly: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        room_code:
+          type: string
+          maxLength: 100
+      required:
+      - created_at
+      - id
+      - room_code
+      - session
+    Schedule:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        day_of_week:
+          allOf:
+          - $ref: '#/components/schemas/DayOfWeekEnum'
+          minimum: 0
+          maximum: 65535
+        start_date:
+          type: string
+          format: date
+        repeat:
+          type: integer
+          maximum: 4294967295
+          minimum: 0
+          format: int64
+        start_time:
+          type: string
+          format: time
+        end_time:
+          type: string
+          format: time
+        status:
+          $ref: '#/components/schemas/ScheduleStatusEnum'
+        class_obj:
+          type: integer
+      required:
+      - class_obj
+      - created_at
+      - day_of_week
+      - end_time
+      - id
+      - start_date
+      - start_time
+    ScheduleDetail:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        class_obj:
+          allOf:
+          - $ref: '#/components/schemas/Class'
+          readOnly: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        day_of_week:
+          allOf:
+          - $ref: '#/components/schemas/DayOfWeekEnum'
+          minimum: 0
+          maximum: 65535
+        start_date:
+          type: string
+          format: date
+        repeat:
+          type: integer
+          maximum: 4294967295
+          minimum: 0
+          format: int64
+        start_time:
+          type: string
+          format: time
+        end_time:
+          type: string
+          format: time
+        status:
+          $ref: '#/components/schemas/ScheduleStatusEnum'
+      required:
+      - class_obj
+      - created_at
+      - day_of_week
+      - end_time
+      - id
+      - start_date
+      - start_time
+    ScheduleStatusEnum:
+      enum:
+      - active
+      - inactive
+      type: string
+      description: |-
+        * `active` - Active
+        * `inactive` - Inactive
+    Session:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        start_at:
+          type: string
+          format: date-time
+        end_at:
+          type: string
+          format: date-time
+        status:
+          $ref: '#/components/schemas/SessionStatusEnum'
+        recording_url:
+          type: string
+          nullable: true
+        recording_public_id:
+          type: string
+          nullable: true
+          maxLength: 255
+        recording_audio_url:
+          type: string
+          nullable: true
+        recording_uploaded_at:
+          type: string
+          format: date-time
+          nullable: true
+        class_obj:
+          type: integer
+          nullable: true
+        time_slot:
+          type: integer
+          nullable: true
+        student:
+          type: integer
+          nullable: true
+        teacher:
+          type: integer
+      required:
+      - created_at
+      - end_at
+      - id
+      - start_at
+      - teacher
+    SessionDetail:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        class_obj:
+          allOf:
+          - $ref: '#/components/schemas/ClassDetail'
+          readOnly: true
+        teacher:
+          allOf:
+          - $ref: '#/components/schemas/Teacher'
+          readOnly: true
+        time_slot:
+          allOf:
+          - $ref: '#/components/schemas/TimeSlot'
+          readOnly: true
+        student:
+          allOf:
+          - $ref: '#/components/schemas/Student'
+          readOnly: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        start_at:
+          type: string
+          format: date-time
+        end_at:
+          type: string
+          format: date-time
+        status:
+          $ref: '#/components/schemas/SessionStatusEnum'
+        recording_url:
+          type: string
+          nullable: true
+        recording_public_id:
+          type: string
+          nullable: true
+          maxLength: 255
+        recording_audio_url:
+          type: string
+          nullable: true
+        recording_uploaded_at:
+          type: string
+          format: date-time
+          nullable: true
+      required:
+      - class_obj
+      - created_at
+      - end_at
+      - id
+      - start_at
+      - student
+      - teacher
+      - time_slot
+    SessionStatusEnum:
+      enum:
+      - upcoming
+      - ongoing
+      - finished
+      - cancelled
+      type: string
+      description: |-
+        * `upcoming` - Upcoming
+        * `ongoing` - Ongoing
+        * `finished` - Finished
+        * `cancelled` - Cancelled
+    Student:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        password:
+          type: string
+          writeOnly: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        name:
+          type: string
+          maxLength: 100
+        phone:
+          type: string
+          maxLength: 20
+        email:
+          type: string
+          format: email
+          maxLength: 254
+        img:
+          type: string
+          nullable: true
+          maxLength: 255
+      required:
+      - created_at
+      - email
+      - id
+      - name
+      - password
+    Subject:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        name:
+          type: string
+          maxLength: 100
+        description:
+          type: string
+      required:
+      - created_at
+      - id
+      - name
+    Teacher:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        password:
+          type: string
+          writeOnly: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        name:
+          type: string
+          maxLength: 100
+        bio:
+          type: string
+          nullable: true
+        role:
+          $ref: '#/components/schemas/TeacherRoleEnum'
+        phone:
+          type: string
+          maxLength: 20
+        email:
+          type: string
+          format: email
+          maxLength: 254
+        img:
+          type: string
+          nullable: true
+          maxLength: 255
+        rating:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,1}(?:\.\d{0,2})?$
+          nullable: true
+      required:
+      - created_at
+      - email
+      - id
+      - name
+      - password
+      - role
+    TeacherRoleEnum:
+      enum:
+      - tutor
+      - teacher
+      type: string
+      description: |-
+        * `tutor` - Tutor
+        * `teacher` - Teacher
+    TimeSlot:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        start_at:
+          type: string
+          format: date-time
+        end_at:
+          type: string
+          format: date-time
+        status:
+          $ref: '#/components/schemas/TimeSlotStatusEnum'
+        teacher:
+          type: integer
+      required:
+      - created_at
+      - end_at
+      - id
+      - start_at
+      - teacher
+    TimeSlotDetail:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        teacher:
+          allOf:
+          - $ref: '#/components/schemas/Teacher'
+          readOnly: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        start_at:
+          type: string
+          format: date-time
+        end_at:
+          type: string
+          format: date-time
+        status:
+          $ref: '#/components/schemas/TimeSlotStatusEnum'
+      required:
+      - created_at
+      - end_at
+      - id
+      - start_at
+      - teacher
+    TimeSlotStatusEnum:
+      enum:
+      - available
+      - booked
+      type: string
+      description: |-
+        * `available` - Available
+        * `booked` - Booked
+    TutorBookedStudent:
+      type: object
+      properties:
+        student:
+          allOf:
+          - $ref: '#/components/schemas/Student'
+          readOnly: true
+        time_slots:
+          type: array
+          items:
+            $ref: '#/components/schemas/BookedTimeSlot'
+      required:
+      - student
+      - time_slots
+    UploadRecordingRequest:
+      type: object
+      properties:
+        file:
+          type: string
+          format: uri
+        audio_file:
+          type: string
+          format: uri
+          nullable: true
+        roomId:
+          type: string
+        userId:
+          type: string
+      required:
+      - file
+    UploadRecordingResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+        message:
+          type: string
+        secure_url:
+          type: string
+          format: uri
+          nullable: true
+        public_id:
+          type: string
+          nullable: true
+        audio_url:
+          type: string
+          format: uri
+          nullable: true
+        session_id:
+          type: integer
+          nullable: true
+        duration:
+          type: number
+          format: double
+          nullable: true
+        bytes:
+          type: integer
+          nullable: true
+        format:
+          type: string
+          nullable: true
+      required:
+      - message
+      - success
+  securitySchemes:
+    basicAuth:
+      type: http
+      scheme: basic
+    cookieAuth:
+      type: apiKey
+      in: cookie
+      name: sessionid

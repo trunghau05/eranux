@@ -1,0 +1,57 @@
+<div class="schedule board-item flex-col">
+  <div class="board-label flex-betw">
+    <span>Schedule Board</span>
+    <div class="schedule-tools">
+      <button
+        type="button"
+        class="week-picker-trigger"
+        title="Pick a date to filter by week"
+        (click)="openWeekPicker(weekPicker)">
+        <mat-icon>today</mat-icon>
+        <span class="week-picker-text">{{ selectedWeekDisplay }}</span>
+      </button>
+    </div>
+  </div>
+  <input
+    #weekPicker
+    type="date"
+    class="week-picker-input"
+    [value]="selectedWeekDateValue"
+    (change)="onWeekDateChange($event)">
+  <div class="board mt-20">
+    <div class="schedule-table">
+      @if (sessionsByDate.length === 0) {
+        <p class="empty-week-note">No schedules in the selected week.</p>
+      } @else {
+        <div class="schedule-row">
+          @for (day of sessionsByDate; track day.date) {
+            <div class="schedule-col">
+              <span class="col-date">{{ day.displayDate }}</span>
+
+              @for (session of day.sessions; track session.id) {
+                <div class="schedule-item">
+                  <span class="session-title">
+                    {{ getSessionHeadline(session) }}
+                  </span>
+                  <p class="session-time">
+                    {{ session.start_at | date:'HH:mm' }} - {{ session.end_at | date:'HH:mm' }}
+                  </p>
+                  <button
+                    type="button"
+                    class="join-session-btn"
+                    [class.join-session-btn-disabled]="!isSessionJoinable(session) || isJoiningSession(session)"
+                    [disabled]="!isSessionJoinable(session) || isJoiningSession(session)"
+                    [style.background-color]="getStatusColor(session)"
+                    [style.color]="getStatusTextColor(session)"
+                    (click)="handleJoinSession(session)">
+                    {{ isJoiningSession(session) ? 'Joining...' : getSessionJoinButtonText(session) }}
+                  </button>
+                </div>
+              }
+            </div>
+          }
+        </div>
+      }
+    </div>
+  </div>
+</div>
